@@ -89,7 +89,7 @@ export function GlobalSearch({ role }: { role: AdminRole }) {
       />
 
       {shouldShow && (
-        <div className="absolute top-11 left-0 z-[60] max-h-[min(480px,70vh)] w-105 overflow-y-auto rounded-xl border border-line bg-surface p-2 shadow-pop">
+        <div className="absolute top-11 left-0 z-60 max-h-[min(480px,70vh)] w-105 overflow-y-auto rounded-xl border border-line bg-surface p-2 shadow-pop">
           {value.trim().length < 2 && (
             <div className="px-3 py-4 text-sm text-muted">Type at least 2 characters to search.</div>
           )}
