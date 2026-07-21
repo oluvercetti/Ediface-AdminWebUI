@@ -11,7 +11,7 @@ import { logout } from "@/lib/auth";
 
 // ============================================================
 // Admin shell — persistent dark sidebar (role-filtered) + top bar with the
-// "view console as role" switcher, environment indicator, and read-only badge.
+// "view console as role" switcher and read-only badge.
 // ============================================================
 
 function initialsOf(name: string): string {
@@ -106,10 +106,6 @@ function TopBar() {
           Read-only
         </span>
       )}
-      <span className="inline-flex h-7 items-center gap-1.5 rounded-md bg-[#FCF3D9] px-2.75 text-xs font-bold text-[#9a7b00]">
-        <span className="h-1.75 w-1.75 rounded-full bg-current" />
-        Development
-      </span>
       <button className="grid h-9.5 w-9.5 place-items-center rounded-lg border border-line bg-surface text-ink" aria-label="Alerts">
         <Icon.bell size={18} />
       </button>

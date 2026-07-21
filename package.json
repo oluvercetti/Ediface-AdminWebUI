@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start -p 3001",
     "lint": "eslint",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/lib/api/query-keys.test.mts",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/components/admin/Shell.test.mts src/lib/api/query-keys.test.mts",
     "openapi:gen": "openapi-typescript http://localhost:4000/v1/admin/docs-json -o src/lib/api/generated/schema.ts"
   },
   "dependencies": {
