@@ -208,10 +208,11 @@ import {
   type InviteAdminInput,
   type UpdateAdminInput,
 } from "./client";
+import { investorKeys } from "./query-keys";
 
 export const peopleKeys = {
-  investors: ["investors"] as const,
-  investor: (id: string) => ["investors", id] as const,
+  investors: investorKeys.all,
+  investor: investorKeys.detail,
   cases: ["cases"] as const,
   reports: ["reports"] as const,
   adminUsers: ["adminUsers"] as const,
@@ -223,7 +224,7 @@ export const peopleKeys = {
 // screens read `.data` as before; `fetchNextPage`/`hasNextPage` drive Load more.
 export const useInvestors = (q?: string) =>
   useInfiniteQuery({
-    queryKey: [...peopleKeys.investors, q ?? ""],
+    queryKey: investorKeys.list(q),
     queryFn: ({ pageParam }) => getInvestors(pageParam, q),
     initialPageParam: null as string | null,
     getNextPageParam: (last) => last.nextCursor,
