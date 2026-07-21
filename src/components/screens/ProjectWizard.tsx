@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useForm, useFieldArray } from "react-hook-form";
+import { Controller, useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/Button";
 import { Field, Input, Textarea } from "@/components/ui/Field";
@@ -10,6 +10,10 @@ import { Icon } from "@/components/icons";
 import { Card, Segmented } from "@/components/admin/primitives";
 import { cx } from "@/lib/cx";
 import { nairaToKobo } from "@/lib/money";
+import {
+  formatWholeNumberInput,
+  parseWholeNumberInput,
+} from "@/lib/number-input";
 import { useCreateProject } from "@/lib/api/queries";
 import { useToast } from "@/providers/ToastProvider";
 import { ApiError } from "@/lib/api/http";
@@ -203,31 +207,64 @@ export function ProjectWizard() {
           <div className="flex flex-col gap-4">
             <div className="grid grid-cols-2 gap-4">
               <Field label="Target raise (NGN)" error={errors.targetNaira?.message}>
-                <Input
-                  type="number"
-                  inputMode="numeric"
-                  placeholder="e.g. 250000000"
-                  error={!!errors.targetNaira}
-                  {...register("targetNaira")}
+                <Controller
+                  control={control}
+                  name="targetNaira"
+                  render={({ field }) => (
+                    <Input
+                      value={formatWholeNumberInput(field.value)}
+                      onChange={(event) =>
+                        field.onChange(parseWholeNumberInput(event.target.value))
+                      }
+                      onBlur={field.onBlur}
+                      name={field.name}
+                      ref={field.ref}
+                      inputMode="numeric"
+                      placeholder="e.g. 250,000,000"
+                      error={!!errors.targetNaira}
+                    />
+                  )}
                 />
               </Field>
               <Field label="Total shares" error={errors.totalShares?.message}>
-                <Input
-                  type="number"
-                  inputMode="numeric"
-                  placeholder="e.g. 250000"
-                  error={!!errors.totalShares}
-                  {...register("totalShares")}
+                <Controller
+                  control={control}
+                  name="totalShares"
+                  render={({ field }) => (
+                    <Input
+                      value={formatWholeNumberInput(field.value)}
+                      onChange={(event) =>
+                        field.onChange(parseWholeNumberInput(event.target.value))
+                      }
+                      onBlur={field.onBlur}
+                      name={field.name}
+                      ref={field.ref}
+                      inputMode="numeric"
+                      placeholder="e.g. 250,000"
+                      error={!!errors.totalShares}
+                    />
+                  )}
                 />
               </Field>
             </div>
             <Field label="Minimum shares per investor" optional error={errors.minShares?.message}>
-              <Input
-                type="number"
-                inputMode="numeric"
-                placeholder="e.g. 10"
-                error={!!errors.minShares}
-                {...register("minShares")}
+              <Controller
+                control={control}
+                name="minShares"
+                render={({ field }) => (
+                  <Input
+                    value={formatWholeNumberInput(field.value)}
+                    onChange={(event) =>
+                      field.onChange(parseWholeNumberInput(event.target.value))
+                    }
+                    onBlur={field.onBlur}
+                    name={field.name}
+                    ref={field.ref}
+                    inputMode="numeric"
+                    placeholder="e.g. 10,000"
+                    error={!!errors.minShares}
+                  />
+                )}
               />
             </Field>
             <Field label="Security type">
