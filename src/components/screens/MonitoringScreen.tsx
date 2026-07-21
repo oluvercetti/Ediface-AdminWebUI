@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/Button";
@@ -90,12 +91,15 @@ export function MonitoringScreen() {
 // ------------------------------------------------------------
 
 function LiveFeedPanel() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const globalQuery = searchParams.get("q")?.trim() || undefined;
   const [typeTab, setTypeTab] = useState("All");
   const [flaggedOnly, setFlaggedOnly] = useState(false);
   const [selected, setSelected] = useState<Txn | null>(null);
 
   const type = typeTab === "All" ? undefined : typeTab;
-  const query = useTransactions({ type, flaggedOnly });
+  const query = useTransactions({ type, flaggedOnly, q: globalQuery });
   const { state, data, retry } = useScreenState<Txn[]>(query, {
     isEmpty: (rows) => rows.length === 0,
   });
@@ -212,6 +216,11 @@ function LiveFeedPanel() {
         >
           Flagged only
         </Chip>
+        {globalQuery && (
+          <Chip icon="search" active onClick={() => router.replace("/monitoring")}>
+            Search: {globalQuery} · clear
+          </Chip>
+        )}
       </div>
 
       {state === "loading" && <Skeleton height={420} />}

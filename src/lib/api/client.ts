@@ -21,6 +21,7 @@ import type {
   Rule,
   Txn,
 } from "./types";
+import type { GlobalSearchResponse } from "@/lib/global-search";
 
 type LoginResult = components["schemas"]["AdminLoginResultDto"];
 type DashboardDto = components["schemas"]["AdminDashboardDto"];
@@ -90,6 +91,13 @@ export const disableMfa = (code: string) =>
 export const getDashboard = (): Promise<DashboardData> =>
   api<DashboardDto>("/admin/dashboard").then(mapDashboard);
 
+export const getGlobalSearch = (q: string): Promise<GlobalSearchResponse> => {
+  const params = new URLSearchParams({ q });
+  return api<components["schemas"]["GlobalSearchResponseDto"]>(
+    `/admin/search?${params.toString()}`,
+  );
+};
+
 // ── Catalogue ────────────────────────────────────────────────────────────────
 
 export const getCatalogue = (): Promise<CatalogueRow[]> =>
@@ -147,12 +155,13 @@ export const postProgressUpdate = (
 type TxnPageDtoT = components["schemas"]["TxnPageDto"];
 
 export const getTransactions = (
-  filter?: { type?: string; flaggedOnly?: boolean },
+  filter?: { type?: string; flaggedOnly?: boolean; q?: string },
   cursor?: string | null,
 ): Promise<Page<Txn>> => {
   const params = new URLSearchParams();
   if (filter?.type) params.set("type", filter.type);
   if (filter?.flaggedOnly) params.set("flaggedOnly", "true");
+  if (filter?.q) params.set("q", filter.q);
   if (cursor) params.set("cursor", cursor);
   const qs = params.toString();
   return api<TxnPageDtoT>(

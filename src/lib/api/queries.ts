@@ -13,6 +13,7 @@ import {
   getDashboard,
   getDisbursements,
   getFlags,
+  getGlobalSearch,
   getProject,
   getReconciliation,
   getRules,
@@ -37,12 +38,21 @@ export const queryKeys = {
   rules: ["rules"] as const,
   disbursements: ["disbursements"] as const,
   reconciliation: ["reconciliation"] as const,
+  globalSearch: (q: string) => ["globalSearch", q] as const,
 };
 
 // ── Reads ──────────────────────────────────────────────────────────────────
 
 export const useDashboard = () =>
   useQuery({ queryKey: queryKeys.dashboard, queryFn: getDashboard });
+
+export const useGlobalSearch = (q: string) =>
+  useQuery({
+    queryKey: queryKeys.globalSearch(q),
+    queryFn: () => getGlobalSearch(q),
+    enabled: q.trim().length >= 2,
+    staleTime: 30_000,
+  });
 
 export const useCatalogue = () =>
   useQuery({ queryKey: queryKeys.catalogue, queryFn: getCatalogue });
@@ -59,9 +69,10 @@ export const useProject = (id: string) =>
 export const useTransactions = (filter?: {
   type?: string;
   flaggedOnly?: boolean;
+  q?: string;
 }) =>
   useInfiniteQuery({
-    queryKey: queryKeys.transactions(filter?.type, filter?.flaggedOnly),
+    queryKey: [...queryKeys.transactions(filter?.type, filter?.flaggedOnly), filter?.q ?? ""],
     queryFn: ({ pageParam }) => getTransactions(filter, pageParam),
     initialPageParam: null as string | null,
     getNextPageParam: (last) => last.nextCursor,

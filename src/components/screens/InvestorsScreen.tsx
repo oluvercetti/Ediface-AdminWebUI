@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   AInput,
   Card,
@@ -57,10 +58,13 @@ function matchesStatusFilter(investor: Investor, filter: string): boolean {
 
 export function InvestorsScreen() {
   const readOnly = isReadOnly(useAdminStore((s) => s.viewAs));
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("All");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const openInvestorId = selectedId ?? searchParams.get("investor");
 
   // Name/email search runs server-side (spans all investors, not just the
   // loaded page), debounced. The status filter stays client-side over the rows
@@ -182,7 +186,7 @@ export function InvestorsScreen() {
               columns={columns}
               rows={visibleInvestors}
               getId={(investor) => investor.id}
-              activeId={selectedId}
+              activeId={openInvestorId}
               onRowClick={(investor) => setSelectedId(investor.id)}
               empty={
                 <EmptyState
@@ -209,9 +213,12 @@ export function InvestorsScreen() {
       )}
 
       <InvestorDrawer
-        investorId={selectedId}
+        investorId={openInvestorId}
         readOnly={readOnly}
-        onClose={() => setSelectedId(null)}
+        onClose={() => {
+          setSelectedId(null);
+          if (searchParams.has("investor")) router.replace("/investors");
+        }}
       />
     </>
   );

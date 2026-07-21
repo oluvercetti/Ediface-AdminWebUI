@@ -568,6 +568,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search admin-visible investors, projects and transactions */
+        get: operations["GlobalSearchController_search"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/auth/login": {
         parameters: {
             query?: never;
@@ -1104,6 +1121,24 @@ export interface components {
             nextCursor: string | null;
             hasMore: boolean;
         };
+        Object: Record<string, never>;
+        GlobalSearchResultDto: {
+            id: string;
+            title: string;
+            subtitle: string;
+        };
+        TransactionSearchResultDto: {
+            id: string;
+            title: string;
+            subtitle: string;
+            /** Format: date-time */
+            occurredAt: string;
+        };
+        GlobalSearchResponseDto: {
+            investors: components["schemas"]["GlobalSearchResultDto"][];
+            projects: components["schemas"]["GlobalSearchResultDto"][];
+            transactions: components["schemas"]["TransactionSearchResultDto"][];
+        };
         AdminLoginDto: {
             /** @example tunde.b@edifice.ng */
             email: string;
@@ -1410,6 +1445,8 @@ export interface operations {
             query?: {
                 type?: string;
                 flaggedOnly?: boolean;
+                /** @description Transaction id or reference search. */
+                q?: string;
                 limit?: number;
                 /** @description Opaque cursor from the previous page. */
                 cursor?: string;
@@ -1967,6 +2004,28 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AuditPageDto"];
+                };
+            };
+        };
+    };
+    GlobalSearchController_search: {
+        parameters: {
+            query: {
+                q: string;
+                limit?: components["schemas"]["Object"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GlobalSearchResponseDto"];
                 };
             };
         };

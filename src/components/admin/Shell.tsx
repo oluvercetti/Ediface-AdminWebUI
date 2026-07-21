@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Icon } from "@/components/icons";
-import { AInput } from "@/components/admin/primitives";
+import { GlobalSearch } from "@/components/admin/GlobalSearch";
 import { cx } from "@/lib/cx";
 import { useAdminStore, type AdminRole } from "@/stores/admin-store";
 import { ROLES, isReadOnly, navForRole } from "@/lib/roles";
@@ -93,12 +93,7 @@ function TopBar() {
 
   return (
     <header className="sticky top-0 z-40 flex h-15 flex-none items-center gap-4 border-b border-line bg-surface px-6">
-      <AInput
-        placeholder="Search investors, transactions, projects…"
-        ariaLabel="Search"
-        leftIcon={<Icon.search size={16} />}
-        width={340}
-      />
+      <GlobalSearch role={role} />
       <div className="flex-1" />
       {readOnly && (
         <span className="inline-flex h-7 items-center gap-1.5 rounded-md bg-[#EEF0F2] px-2.75 text-xs font-bold text-muted">

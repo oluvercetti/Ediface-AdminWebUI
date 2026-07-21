@@ -91,6 +91,7 @@ export function AInput({
   width,
   rightSlot,
   onKeyDown,
+  onFocus,
   maxLength,
   inputMode,
   ariaLabel,
@@ -104,6 +105,7 @@ export function AInput({
   width?: number | string;
   rightSlot?: ReactNode;
   onKeyDown?: (event: KeyboardEvent<HTMLInputElement>) => void;
+  onFocus?: (event: React.FocusEvent<HTMLInputElement>) => void;
   maxLength?: number;
   inputMode?: "text" | "numeric" | "decimal";
   ariaLabel?: string;
@@ -125,6 +127,7 @@ export function AInput({
         placeholder={placeholder}
         type={type}
         onKeyDown={onKeyDown}
+        onFocus={onFocus}
         maxLength={maxLength}
         inputMode={inputMode}
         aria-label={ariaLabel}
